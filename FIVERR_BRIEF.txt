@@ -1,0 +1,46 @@
+FIVERR BRIEF — WORDPRESS + STRIPE MEMBERSHIP GATE FOR EMBEDDED WEB APP
+================================================================
+
+I need a WordPress developer to embed an existing 3‑file web app into a WordPress page,
+and lock/unlock access using a Stripe-connected membership level.
+
+What you will receive
+---------------------
+- A small demo web app: index.html + style.css + app.js (must remain separate)
+- A WordPress site (existing or new)
+- Cloudflare manages the domain/DNS (hosting will be standard WordPress-compatible hosting)
+
+What you need to build
+----------------------
+1) Create a folder on the server for the app, e.g. /public_html/budget-app/
+   Upload:
+   - index.html
+   - style.css
+   - app.js
+
+2) Create a WordPress page called “Budget” and embed the app using an iframe:
+   src should point to: /budget-app/index.html
+
+3) Add membership gating:
+   - Create membership level “Founding Member”
+   - Connect payment to Stripe
+   - Only active members can view the Budget page
+
+4) Menu requirement:
+   - The “Budget” tab should be visible in the menu
+   - If user is NOT a member, clicking Budget should take them to Join/Checkout (or a membership upsell)
+   - If user IS a member, Budget opens normally
+
+Important constraints
+---------------------
+- DO NOT merge the app files into one file.
+- DO NOT rewrite it as a WordPress plugin or theme code.
+- The app must stay in its own folder so I can update/replace any single file later.
+
+Deliverables
+------------
+- Working Budget page embed
+- Membership payment flow via Stripe
+- Page restriction + redirect/upsell behavior for non-members
+- Confirmation that I (site owner) can access /budget-app/ via File Manager or SFTP
+- Short notes on how to update the app files and clear/bypass cache (if Cloudflare caching is used)

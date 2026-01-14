@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Budget Sample App (Demo)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo">HB</div>
+      <div>
+        <div class="title">Hunt Budget — Sample App</div>
+        <div class="subtitle">Demo bundle for WordPress embedding (index.html + style.css + app.js)</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="btn-export">Export JSON</button>
+      <label class="btn btn-ghost file-label">
+        Import JSON
+        <input type="file" id="file-import" accept="application/json" />
+      </label>
+      <button class="btn btn-warn" id="btn-reset">Reset Demo Data</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- SUMMARY -->
+    <section class="card summary">
+      <div class="card-header">
+        <h2>Snapshot</h2>
+        <div class="pill" id="pill-date"></div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="k">Budget Cash</div>
+          <div class="v" id="m-budget-cash">$0</div>
+          <div class="s">What’s available for day-to-day spending</div>
+        </div>
+        <div class="metric">
+          <div class="k">Universe Savings</div>
+          <div class="v" id="m-universe-total">$0</div>
+          <div class="s">Wish-list buckets (allocated by %)</div>
+        </div>
+        <div class="metric">
+          <div class="k">Investment Savings</div>
+          <div class="v" id="m-savings-total">$0</div>
+          <div class="s">Longer-term savings accounts</div>
+        </div>
+        <div class="metric negative">
+          <div class="k">Liabilities</div>
+          <div class="v" id="m-loans-total">$0</div>
+          <div class="s">Loans / credit cards (owed)</div>
+        </div>
+        <div class="metric networth">
+          <div class="k">Net Worth</div>
+          <div class="v" id="m-networth">$0</div>
+          <div class="s">Assets minus liabilities</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUDGET ITEMS -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Budget Items</h2>
+        <div class="row gap">
+          <button class="btn btn-primary" id="btn-add-budget">Add Item</button>
+          <button class="btn" id="btn-pay-all-weekly">Pay All Weekly</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="budget-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th class="num">Amount</th>
+              <th>Frequency</th>
+              <th>Next Due</th>
+              <th class="num">Today</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="budget-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="totals">
+        <div class="tot">
+          <div class="k">Weekly Total</div>
+          <div class="v" id="t-weekly">$0</div>
+        </div>
+        <div class="tot">
+          <div class="k">Daily Total</div>
+          <div class="v" id="t-daily">$0</div>
+        </div>
+        <div class="tot">
+          <div class="k">Buffer Weeks</div>
+          <div class="v" id="t-buffer">0.0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIVERSE -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Universe Buckets</h2>
+        <div class="row gap">
+          <button class="btn btn-primary" id="btn-add-universe">Add Bucket</button>
+          <div class="row gap">
+            <input class="input num" id="universe-deposit" type="text" inputmode="decimal" placeholder="Deposit $" />
+            <button class="btn btn-success" id="btn-deposit-universe">Deposit & Allocate</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="help">
+        Deposit money and the app allocates it by percentage (any leftover goes to “Unallocated”).
+      </p>
+
+      <div class="table-wrap">
+        <table class="data-table" id="universe-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th class="num">Balance</th>
+              <th class="num">%</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="universe-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SAVINGS + LOANS -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Savings Accounts</h2>
+        <button class="btn btn-primary" id="btn-add-savings">Add Account</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="savings-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th class="num">Balance</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="savings-tbody"></tbody>
+        </table>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="card-header">
+        <h2>Loans & Liabilities</h2>
+        <button class="btn btn-primary" id="btn-add-loan">Add Liability</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="loans-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th class="num">Balance</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="loans-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TRANSFER -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Transfer Funds</h2>
+        <button class="btn" id="btn-open-transfer">Open Transfer</button>
+      </div>
+      <p class="help">Move money between Budget Cash, Savings accounts, and Universe total.</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div><strong>Developer note:</strong> this is a demo app (not your real budget). Data is stored in browser localStorage.</div>
+      <div class="small">
+        Files stay separate for WordPress embedding: <span class="mono">index.html</span> + <span class="mono">style.css</span> + <span class="mono">app.js</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal hidden" id="modal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div class="modal-title" id="modal-title">Edit</div>
+        <button class="icon-btn" id="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- TRANSFER OVERLAY -->
+  <div class="overlay hidden" id="transfer-overlay" aria-hidden="true">
+    <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="transfer-title">
+      <div class="overlay-head">
+        <div>
+          <div class="overlay-title" id="transfer-title">Transfer Funds</div>
+          <div class="overlay-sub">Quickly move money between accounts (demo)</div>
+        </div>
+        <button class="icon-btn" id="transfer-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="overlay-grid">
+        <div class="panel">
+          <div class="panel-title">From</div>
+          <select class="input" id="xf-from"></select>
+        </div>
+        <div class="panel">
+          <div class="panel-title">To</div>
+          <select class="input" id="xf-to"></select>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Amount</div>
+          <input class="input num" id="xf-amount" type="text" inputmode="decimal" placeholder="$0" />
+        </div>
+      </div>
+
+      <div class="overlay-actions">
+        <div class="muted small" id="xf-hint"></div>
+        <div class="row gap">
+          <button class="btn btn-success" id="xf-do">Transfer</button>
+          <button class="btn" id="xf-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

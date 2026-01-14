@@ -1,0 +1,86 @@
+DEVELOPER HANDOVER — WORDPRESS EMBED + MEMBERSHIP GATE
+=======================================================
+
+Goal
+----
+Create a WordPress menu item “Budget” that is visible but locked.
+When clicked by a non-member, it should route to a membership / checkout option.
+Once membership is active, the Budget page becomes accessible and shows the embedded app.
+
+This demo app is only for testing the integration and workflow.
+
+Key requirements (non‑negotiable)
+---------------------------------
+1) Do NOT combine or “stitch” the 3 app files into one.
+   - Keep index.html, style.css, app.js as independent files.
+   - Client needs to upgrade/replace individual files later.
+
+2) The app must live in its own static folder on the server, e.g.:
+   /public_html/budget-app/
+     ├── index.html
+     ├── style.css
+     └── app.js
+
+3) WordPress must embed the app via iframe.
+   - WordPress controls access to the page
+   - The iframe loads /budget-app/index.html
+
+4) Client must have ongoing access to the folder (File Manager or SFTP).
+   - The client will update/replace files over time.
+
+Recommended approach (typical + clean)
+--------------------------------------
+A) Hosting / file placement
+   - Create folder: /public_html/budget-app/
+   - Upload the 3 files (and optional docs if you keep them)
+   - Confirm https://YOURDOMAIN/budget-app/index.html loads directly
+
+B) WordPress page
+   - Create a page called: “Budget”
+   - Add an HTML block containing:
+
+     <iframe
+       src="/budget-app/index.html"
+       style="width:100%;height:100vh;border:none;"
+       loading="lazy"
+       referrerpolicy="no-referrer-when-downgrade"
+     ></iframe>
+
+   Notes:
+   - Adjust height to match theme header/footer if needed.
+   - Ensure iframe is allowed by your page builder (some builders sanitize; use a Custom HTML block).
+
+C) Membership gating + Stripe
+   - Use a membership plugin (any reputable one is fine):
+     - Create membership level: “Founding Member”
+     - Connect to Stripe checkout/payment
+     - Protect the “Budget” page so only active members can view it
+
+D) Menu behavior (“visible but locked”)
+   - Keep “Budget” in the main menu.
+   - If user is NOT a member:
+       - show the menu item
+       - clicking it redirects to a Join/Checkout page (or shows an upsell message)
+   - If user IS a member:
+       - clicking it opens the Budget page normally
+
+   Implementation options:
+   - Many membership plugins can handle redirect-on-restriction.
+   - If needed, use a menu-visibility plugin to conditionally change the link target.
+
+Caching note (Cloudflare / performance)
+---------------------------------------
+During development, disable/bypass caching for:
+- /budget-app/*
+Otherwise updates to app.js/style.css may appear “stuck” until cache clears.
+
+A simple Cloudflare rule is:
+- If URL path contains “/budget-app/” → Bypass cache
+
+Acceptance checklist
+--------------------
+- Budget menu item is visible
+- Non-member gets redirected to membership/checkout
+- Member can access Budget page and sees the embedded demo app
+- index.html, style.css, app.js remain separate on disk
+- Client can replace app.js alone and changes take effect (after cache cleared/bypassed)
